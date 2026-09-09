@@ -1,0 +1,29 @@
+name: 每日人造橡膠產業情報
+
+on:
+  schedule:
+    # 00:05 UTC = 08:05 台灣時間 (UTC+8)
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-intel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests feedparser trafilatura lxml_html_clean
+
+      - name: Run intelligence script
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: python daily_rubber_intel.py
