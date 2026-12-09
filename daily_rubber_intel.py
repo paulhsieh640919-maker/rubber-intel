@@ -6,6 +6,7 @@ Uses Google News RSS (EN + ZH) with proper summaries. Fast and reliable.
 
 import os
 import re
+import time
 import datetime
 import requests
 import feedparser
@@ -204,6 +205,7 @@ def main():
             items = fetch_gnews(q, lang=lang, days=days)
             news_by_cat[cat].extend(items)
             print(f"  [{lang}] {q[:45]}: {len(items)} items")
+            time.sleep(1.5)  # avoid 429 rate limit from Google News
         news_by_cat[cat] = deduplicate(news_by_cat[cat])
         print(f"  → {len(news_by_cat[cat])} unique")
 
